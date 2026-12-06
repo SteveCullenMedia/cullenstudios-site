@@ -3,8 +3,10 @@
 @font-face{font-family:"Bungee";font-weight:400;font-display:swap;src:url(../fonts/games/Bungee.woff2) format("woff2")}
 @font-face{font-family:"Syncopate";font-weight:700;font-display:swap;src:url(../fonts/games/Syncopate-700.woff2) format("woff2")}
 @font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url(../fonts/games/Michroma-400.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(../fonts/games/ChakraPetch-700.woff2) format("woff2")}
 @font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(../fonts/games/Baloo2-600-800.woff2) format("woff2")}
 #jupiter-approach h3,#saturn-approach h3{text-transform:uppercase;letter-spacing:.12em}
 #dot-vs-zero h3{text-transform:uppercase;letter-spacing:.04em;font-size:clamp(28px,3.8vw,48px)}
 #hazeline h3{text-transform:uppercase;letter-spacing:.18em}
 #infobahn h3{font-weight:800;text-transform:lowercase}
+#sentience-protocol h3{text-transform:uppercase;letter-spacing:.03em;line-height:.95}

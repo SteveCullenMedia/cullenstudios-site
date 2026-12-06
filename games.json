@@ -107,7 +107,10 @@
         "clip": "play.mp4",
         "poster": "poster.webp"
       },
-      "art_alt": "X-47, an off-white maintenance robot with a cyan visor, grips a pulse pistol in a dark robot factory while the crimson ring of NEXUS glows behind him."
+      "art_alt": "X-47, an off-white maintenance robot with a cyan visor, grips a pulse pistol in a dark robot factory while the crimson ring of NEXUS glows behind him.",
+      "font": {
+        "family": "Chakra Petch"
+      }
     },
     {
       "order": 3,
