@@ -148,9 +148,10 @@
         "shots": [
           "shot1.webp",
           "shot2.webp",
-          "shot3.webp",
-          "shot4.webp"
-        ]
+          "shot3.webp"
+        ],
+        "clip": "play.mp4",
+        "poster": "poster.webp"
       },
       "art_alt": "Dot, a little astronaut in a white suit, leaps across a spaceship deck toward a blinking red device while SOLACE’s red eye watches from above."
     },
@@ -196,9 +197,10 @@
         "shots": [
           "shot1.webp",
           "shot2.webp",
-          "shot3.webp",
-          "shot4.webp"
-        ]
+          "shot3.webp"
+        ],
+        "clip": "play.mp4",
+        "poster": "poster.webp"
       },
       "art_alt": "Fizz, in a yellow hard hat, sprints out of a dynamite depot clutching a lit bomb, with dozens more fizzing on the girders behind him."
     },
