@@ -46,16 +46,20 @@ These live in the `"stack"` block of `games.json`, the same Cullen Studios stack
 
 Events sent to Umami: `play_web` and `play_web_art` (Play buttons), `app_store`, `hero_play`, `notify_me_submitted`. Each carries the game's slug.
 
-## Hosting: GitHub Pages and the GoDaddy domain
+## Hosting: GitHub Pages, with DNS in Cloudflare
+
+The domain is registered at GoDaddy, but its DNS is run by Cloudflare, so DNS records are changed in Cloudflare, not GoDaddy.
 
 1. In the repo, go to **Settings → Pages**: deploy from the `main` branch, root folder. The `CNAME` file already says `thecullenstudios.com`.
-2. At **GoDaddy → DNS** for thecullenstudios.com:
+2. In **Cloudflare → thecullenstudios.com → DNS** (already set up on Dec 6, 2026):
    - Four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
    - A `CNAME` record for `www` pointing to `stevecullenmedia.github.io`.
-   - Leave the existing `jupiter-approach` record (and any future game subdomains) as they are.
+   - All set to **DNS only** (grey cloud), so GitHub can issue the HTTPS certificate.
+   - Each game's subdomain is a `CNAME` to `stevecullenmedia.github.io`, like `jupiter-approach`. Don't touch the email, Microsoft or Kit records.
 3. Back in **Settings → Pages**, tick **Enforce HTTPS** once the certificate is issued (usually under an hour).
+4. Optional, afterwards: switch the records to **Proxied** (orange cloud) for Cloudflare's visitor counts. Set **SSL/TLS** to **Full** first, never Flexible, or the page reloads forever.
 
-If the domain's DNS is actually run in Cloudflare rather than GoDaddy, add the same records there instead.
+Claude sessions on the Default environment can change these records: a Cloudflare API token (DNS Edit and Zone Read on this domain only, expires Dec 6, 2027) is saved there as a network secret. Delete it in Cloudflare under My Profile → API Tokens to revoke it.
 
 ## Files
 
