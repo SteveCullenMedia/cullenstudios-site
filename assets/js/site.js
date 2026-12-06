@@ -73,6 +73,10 @@
     });
   });
 
+  /* The title ribbon only runs while it's on screen: smoother scrolling (Safari) and less battery */
+  var rib = d.querySelector('.ribbon');
+  if (rib && 'IntersectionObserver' in w) new IntersectionObserver(function (es) { rib.classList.toggle('off', !es[0].isIntersecting); }).observe(rib);
+
   /* Sticky header turns solid after the hero */
   var head = d.querySelector('.top');
   if (head) { var onS = function () { head.classList.toggle('solid', w.scrollY > 40); }; w.addEventListener('scroll', onS, { passive: true }); onS(); }

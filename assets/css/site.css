@@ -22,7 +22,7 @@ a{color:inherit}
 
 /* ---------- header ---------- */
 .top{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
-.top.solid{background:rgba(10,15,51,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.top.solid{background:#0a0f33;box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font:700 14px/1 var(--disp);letter-spacing:.06em}
 .brand svg{width:40px;height:auto}
@@ -60,16 +60,17 @@ a{color:inherit}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-bottom:10px}.stage{max-width:560px;margin:0 auto;order:-1;aspect-ratio:1.15/1}.hero{padding-top:76px}}
 
 /* ribbon of titles */
-.ribbon{background:var(--lemon);color:var(--ink);overflow:hidden;border-block:3px solid var(--ink);transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:5}
-.ribbon .run{display:flex;width:max-content;animation:run 40s linear infinite}
-.ribbon:hover .run{animation-play-state:paused}
+.ribbon{background:var(--lemon);color:var(--ink);overflow:hidden;border-block:3px solid var(--ink);transform:rotate(-1.2deg) translateZ(0);margin:-14px -10px 0;position:relative;z-index:5;isolation:isolate;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ribbon .run{display:flex;width:max-content;animation:run 40s linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ribbon.off .run{animation-play-state:paused}
+@media (hover:hover){.ribbon:hover .run{animation-play-state:paused}}
 .ribbon a{display:flex;align-items:center;gap:22px;padding:14px 22px;font:700 clamp(16px,2vw,22px)/1 var(--disp);text-decoration:none;white-space:nowrap}
 .ribbon a::after{content:"";width:22px;height:10px;background:currentColor;clip-path:polygon(0 70%,100% 0,30% 100%);opacity:.8}
-@keyframes run{to{transform:translateX(-50%)}}
+@keyframes run{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.ribbon .run{animation:none;flex-wrap:wrap;width:auto}}
 
 /* ---------- section heads ---------- */
-.sec-head{padding:clamp(56px,8vw,110px) 0 clamp(18px,3vw,36px)}
+.sec-head{padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(18px,3vw,36px)}
 .sec-head h2{font:700 clamp(30px,4vw,52px)/1.05 var(--disp);margin:0 0 12px;text-wrap:balance}
 .sec-head p{color:var(--soft);max-width:44em;margin:0;font-size:18px}
 
