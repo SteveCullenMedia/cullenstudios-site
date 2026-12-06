@@ -57,9 +57,14 @@ def band(g, i, domain):
     playlink = f'<a class="play" href="{E(play_url(g, domain))}" data-ev="play_web_art" data-game="{E(g["slug"])}">{PLAY.replace("<svg", "<svg width=18 height=18")}Play now</a>' if g.get("web_live") else ""
     shots = [s for s in art.get("shots", []) if s != key]
     strip = ""
-    if shots:
-        imgs = "".join(f'<img src="{base}{E(s)}" alt="{E(g["name"])} screenshot {n + 1}" loading="lazy">' for n, s in enumerate(shots))
-        arrows = '<div class="arw"><button type="button" data-dir="-1" aria-label="Previous screenshots">&larr;</button><button type="button" data-dir="1" aria-label="Next screenshots">&rarr;</button></div>' if len(shots) > 3 else ""
+    clip = ""
+    if art.get("clip"):   # a short muted gameplay loop, first in the strip; site.js plays it only while on screen
+        poster = f' poster="{base}{E(art["poster"])}"' if art.get("poster") else ""
+        clip = (f'<figure class="clip"><video muted loop playsinline preload="none"{poster} aria-label="{E(g["name"])} gameplay">'
+                f'<source src="{base}{E(art["clip"])}" type="video/mp4"></video><figcaption><i></i>Gameplay</figcaption></figure>')
+    if shots or clip:
+        imgs = clip + "".join(f'<img src="{base}{E(s)}" alt="{E(g["name"])} screenshot {n + 1}" loading="lazy">' for n, s in enumerate(shots))
+        arrows = '<div class="arw"><button type="button" data-dir="-1" aria-label="Previous screenshots">&larr;</button><button type="button" data-dir="1" aria-label="Next screenshots">&rarr;</button></div>' if len(shots) + (2 if clip else 0) > 3 else ""
         strip = f'<div class="shots"><div class="strip" tabindex="0" aria-label="{E(g["name"])} screenshots">{imgs}</div>{arrows}</div>'
     price = f'<p class="price">{E(g["price"])}</p>' if g.get("price") else ""
     return f'''
@@ -88,7 +93,10 @@ def world(g):
     c = g["colors"]
     icon = (g.get("art") or {}).get("icon")
     img = f'<img src="games/{g["slug"]}/{E(icon)}" alt="" loading="eager">' if icon else ""
-    return f'<a class="world" href="#{E(g["slug"])}" style="--a:{c["bg"]};--b:{c["accent"]}" aria-label="{E(g["name"])}"><span class="ball">{img}</span><span class="nm">{E(g["name"])}</span></a>'
+    font = (g.get("font") or {}).get("family")
+    ff = f";--f:'{E(font)}'" if font else ""
+    return (f'<a class="world" href="#{E(g["slug"])}" style="--a:{c["bg"]};--b:{c["accent"]};--bi:{c.get("accent_ink", "#000")}{ff}" aria-label="{E(g["name"])}">'
+            f'<span class="ball">{img}</span><span class="nm">{E(g["name"])}</span></a>')
 
 
 def main():
@@ -100,7 +108,7 @@ def main():
     missing = []
     for g in games:
         art = g.get("art", {})
-        for f in [art.get("logo"), art.get("icon"), art.get("keyart")] + art.get("shots", []):
+        for f in [art.get("logo"), art.get("icon"), art.get("keyart"), art.get("clip"), art.get("poster")] + art.get("shots", []):
             if f and not os.path.exists(os.path.join(ROOT, "games", g["slug"], f)):
                 missing.append(f"games/{g['slug']}/{f}")
     if missing:

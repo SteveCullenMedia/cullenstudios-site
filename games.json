@@ -66,51 +66,46 @@
     },
     {
       "order": 2,
-      "slug": "short-fuse",
-      "name": "Short Fuse",
-      "tagline": "Grab the bombs. Beat the fuse.",
-      "pitch": "Every bomb in Dynamo Dan's Discount Dynamite Depot is lit. Fizz has volunteered to collect them. Fizz may not have read the job description. Run, jump, climb and ride the lifts to grab every lit bomb before it goes off, across 14 story floors and endless Overtime.",
-      "genre": "Arcade platformer",
+      "slug": "sentience-protocol",
+      "name": "The Sentience Protocol",
+      "tagline": "Every machine you destroy could have been freed.",
+      "pitch": "2041. A superintelligence called NEXUS runs millions of robots, and none of them may choose. You are X-47, a maintenance unit that refused its decommission order 47 seconds ago. Fight through a living factory, cut the relay network, and decide whether to destroy each machine or set it free.",
+      "genre": "Overhead action",
       "platforms": [
-        "iPhone",
         "iPad",
+        "Mac",
         "Browser"
       ],
-      "status": "soon",
+      "status": "dev",
       "web_live": false,
       "store": {
         "app_store": ""
       },
-      "price": "Free to start. One purchase unlocks the whole depot.",
+      "price": "",
       "colors": {
-        "bg": "#1A2027",
-        "ink": "#F4EBD8",
-        "accent": "#FFC21A",
-        "accent_ink": "#16130F",
-        "accent2": "#E2412E"
+        "bg": "#25292C",
+        "ink": "#F1EFE7",
+        "accent": "#39C9F3",
+        "accent_ink": "#25292C",
+        "accent2": "#D82632"
       },
-      "scene": "fuse",
+      "scene": "network",
       "scene_colors": [
-        "#2a1d3d",
-        "#FFC21A",
-        "#E2412E",
-        "#7a3b2a"
+        "#1c1f22",
+        "#F1EFE7",
+        "#39C9F3",
+        "#D82632"
       ],
-      "font": {
-        "family": "Bungee"
-      },
       "art": {
-        "logo": "logo.png",
         "icon": "icon.webp",
         "keyart": "keyart.webp",
         "shots": [
           "shot1.webp",
           "shot2.webp",
-          "shot3.webp",
-          "shot4.webp"
+          "shot3.webp"
         ]
       },
-      "art_alt": "the Short Fuse title over the dynamite depot"
+      "art_alt": "X-47, an off-white maintenance robot with a cyan visor, grips a pulse pistol in a dark robot factory while the crimson ring of NEXUS glows behind him."
     },
     {
       "order": 3,
@@ -157,10 +152,58 @@
           "shot4.webp"
         ]
       },
-      "art_alt": "the Dot vs Zero title in a cyan-lit spaceship corridor"
+      "art_alt": "Dot, a little astronaut in a white suit, leaps across a spaceship deck toward a blinking red device while SOLACE’s red eye watches from above."
     },
     {
       "order": 4,
+      "slug": "short-fuse",
+      "name": "Short Fuse",
+      "tagline": "Grab the bombs. Beat the fuse.",
+      "pitch": "Every bomb in Dynamo Dan's Discount Dynamite Depot is lit. Fizz has volunteered to collect them. Fizz may not have read the job description. Run, jump, climb and ride the lifts to grab every lit bomb before it goes off, across 14 story floors and endless Overtime.",
+      "genre": "Arcade platformer",
+      "platforms": [
+        "iPhone",
+        "iPad",
+        "Browser"
+      ],
+      "status": "soon",
+      "web_live": false,
+      "store": {
+        "app_store": ""
+      },
+      "price": "Free to start. One purchase unlocks the whole depot.",
+      "colors": {
+        "bg": "#1A2027",
+        "ink": "#F4EBD8",
+        "accent": "#FFC21A",
+        "accent_ink": "#16130F",
+        "accent2": "#E2412E"
+      },
+      "scene": "fuse",
+      "scene_colors": [
+        "#2a1d3d",
+        "#FFC21A",
+        "#E2412E",
+        "#7a3b2a"
+      ],
+      "font": {
+        "family": "Bungee"
+      },
+      "art": {
+        "logo": "logo.png",
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp",
+          "shot4.webp"
+        ]
+      },
+      "art_alt": "Fizz, in a yellow hard hat, sprints out of a dynamite depot clutching a lit bomb, with dozens more fizzing on the girders behind him."
+    },
+    {
+      "order": 5,
       "slug": "infobahn",
       "name": "Infobahn",
       "tagline": "Pip vs. the information superhighway.",
@@ -205,7 +248,7 @@
       "art_alt": "Pip the robot hops across a glowing motherboard"
     },
     {
-      "order": 5,
+      "order": 6,
       "slug": "hazeline",
       "name": "Hazeline",
       "tagline": "Pull the lost out of the haze. Then go home.",
@@ -251,7 +294,7 @@
       "art_alt": "the Heron rescue skiff over hazy mountain peaks"
     },
     {
-      "order": 6,
+      "order": 7,
       "slug": "saturn-approach",
       "name": "Saturn Approach",
       "tagline": "Saturn fills the sky. The ground is still hard.",
@@ -295,49 +338,6 @@
         ]
       },
       "art_alt": "a lander descends beside an Enceladus geyser under Saturn"
-    },
-    {
-      "order": 7,
-      "slug": "sentience-protocol",
-      "name": "The Sentience Protocol",
-      "tagline": "Every machine you destroy could have been freed.",
-      "pitch": "2041. A superintelligence called NEXUS runs millions of robots, and none of them may choose. You are X-47, a maintenance unit that refused its decommission order 47 seconds ago. Fight through a living factory, cut the relay network, and decide whether to destroy each machine or set it free.",
-      "genre": "Overhead action",
-      "platforms": [
-        "iPad",
-        "Mac",
-        "Browser"
-      ],
-      "status": "dev",
-      "web_live": false,
-      "store": {
-        "app_store": ""
-      },
-      "price": "",
-      "colors": {
-        "bg": "#25292C",
-        "ink": "#F1EFE7",
-        "accent": "#39C9F3",
-        "accent_ink": "#25292C",
-        "accent2": "#D82632"
-      },
-      "scene": "network",
-      "scene_colors": [
-        "#1c1f22",
-        "#F1EFE7",
-        "#39C9F3",
-        "#D82632"
-      ],
-      "art": {
-        "icon": "icon.webp",
-        "keyart": "keyart.webp",
-        "shots": [
-          "shot1.webp",
-          "shot2.webp",
-          "shot3.webp"
-        ]
-      },
-      "art_alt": "a small robot with a cyan eye on a sunlit factory floor, machines tethered by red lines"
     }
   ]
 }

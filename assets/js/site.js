@@ -24,14 +24,15 @@
     var place = function (now) {
       var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
       var target = hover ? speed * .12 : speed; place.v = (place.v || speed) + (target - (place.v || speed)) * Math.min(1, dt * 4); spin += place.v * dt;
-      var W = orbit.clientWidth, H = orbit.clientHeight, rx = W * .46, ry = Math.min(H * .24, W * .2);
+      var W = orbit.clientWidth, H = orbit.clientHeight, rx = W * (W < 520 ? .38 : .47), ry = Math.min(H * .29, W * .25);
       for (var i = 0; i < n; i++) {
         var a = spin + i / n * Math.PI * 2, ex = Math.cos(a) * rx, ey = Math.sin(a) * ry;
         var x = W / 2 + ex * cos - ey * sin, y = H / 2 + ex * sin + ey * cos, depth = (Math.sin(a) + 1) / 2;   // 0 back, 1 front
         var s = .62 + depth * .5, el = worlds[i];
         el.style.transform = 'translate(' + (x).toFixed(1) + 'px,' + (y).toFixed(1) + 'px) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
         el.style.zIndex = depth > .5 ? 6 : 2;
-        el.style.opacity = (.55 + depth * .45).toFixed(2);
+        el.style.filter = depth > .75 ? '' : 'brightness(' + (.6 + depth * .53).toFixed(2) + ')';   // back worlds sit in shadow, not see-through
+        el.style.setProperty('--ls', Math.min(1.4, .95 / s).toFixed(3));   // keep every name readable at any depth
       }
       if (!reduce) w.requestAnimationFrame(place);
     };
@@ -55,6 +56,14 @@
       el.addEventListener('pointerleave', function () { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
     });
   }
+
+  /* Gameplay clips: play muted while on screen, pause when not. With reduced motion they wait for a tap. */
+  d.querySelectorAll('.clip video').forEach(function (v) {
+    if (reduce || !('IntersectionObserver' in w)) { v.controls = true; v.preload = 'metadata'; return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } else v.pause(); });
+    }, { threshold: .35 }).observe(v);
+  });
 
   /* Screenshot strips: arrows scroll the native scroller */
   d.querySelectorAll('.shots').forEach(function (box) {

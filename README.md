@@ -6,9 +6,10 @@ The Cullen Studios home page: every game, with links to play it in a browser and
 
 1. **Images.** Make a folder `games/<slug>/` and add:
    - `keyart.webp`: title art, about 1600×1000.
-   - `icon.webp`: a square, about 256 px. It becomes the game's planet in the hero.
+   - `icon.webp`: a square illustration, about 320 px, that reads inside a circle (the hero character or vehicle). It orbits the logo at the top of the page, with the game's name under it.
    - `shot1.webp`, `shot2.webp` and so on: screenshots, 16:10 works best.
    - optionally `logo.png`, a transparent wordmark. If there's no logo, the game's name is set in its font.
+   - optionally `play.mp4` and `poster.webp`: a 6–10 second muted gameplay loop (960×600, H.264, under about 1.5 MB) and its first frame. List them in `games.json` as `art.clip` and `art.poster`; the clip leads the screenshot strip and plays only while it's on screen.
 
    The `<slug>` is also the game's subdomain: `<slug>.thecullenstudios.com`.
 2. **Entry.** Add an entry to `games.json`. Copy an existing one and change it. The fields:
