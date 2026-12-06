@@ -1,0 +1,89 @@
+/* Cullen Studios home page: motion and the email form. Everything here is optional polish: the page reads fine without it. */
+(function (w, d) {
+  'use strict';
+  var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S = w.SITE || {};
+
+  /* Analytics + Kit (shared Cullen Studios stack; off until config.js fills it in) */
+  var stack = w.DemoStack ? w.DemoStack.config(S).start({ visits: false }) : null;
+  function track(n, p) { try { if (stack) stack.track(n, p); } catch (e) {} }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ev]');
+    if (a) track(a.getAttribute('data-ev'), { game: a.getAttribute('data-game') || '' });
+  });
+
+  /* Hero: the games orbit the studio mark along the swoosh's angle. Front worlds pass over the mark, back ones under it. */
+  var orbit = d.getElementById('orbit');
+  if (orbit) {
+    var worlds = [].slice.call(orbit.querySelectorAll('.world')), n = worlds.length, spin = 0, speed = reduce ? 0 : .11, hover = false;
+    orbit.addEventListener('pointerenter', function () { hover = true; });
+    orbit.addEventListener('pointerleave', function () { hover = false; });
+    orbit.addEventListener('focusin', function () { hover = true; });
+    orbit.addEventListener('focusout', function () { hover = false; });
+    var tilt = -0.42, cos = Math.cos(tilt), sin = Math.sin(tilt), last = 0;
+    var place = function (now) {
+      var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      var target = hover ? speed * .12 : speed; place.v = (place.v || speed) + (target - (place.v || speed)) * Math.min(1, dt * 4); spin += place.v * dt;
+      var W = orbit.clientWidth, H = orbit.clientHeight, rx = W * .46, ry = Math.min(H * .24, W * .2);
+      for (var i = 0; i < n; i++) {
+        var a = spin + i / n * Math.PI * 2, ex = Math.cos(a) * rx, ey = Math.sin(a) * ry;
+        var x = W / 2 + ex * cos - ey * sin, y = H / 2 + ex * sin + ey * cos, depth = (Math.sin(a) + 1) / 2;   // 0 back, 1 front
+        var s = .62 + depth * .5, el = worlds[i];
+        el.style.transform = 'translate(' + (x).toFixed(1) + 'px,' + (y).toFixed(1) + 'px) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
+        el.style.zIndex = depth > .5 ? 6 : 2;
+        el.style.opacity = (.55 + depth * .45).toFixed(2);
+      }
+      if (!reduce) w.requestAnimationFrame(place);
+    };
+    w.requestAnimationFrame(place);
+    if (reduce) w.addEventListener('resize', function () { place(0); });
+  }
+
+  /* Reveal sections as they arrive, and lean the key art toward the pointer */
+  if (!reduce && 'IntersectionObserver' in w) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    d.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else d.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+
+  if (!reduce && w.matchMedia('(hover: hover)').matches) {
+    d.querySelectorAll('.tilt').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--rx', (-py * 8).toFixed(2) + 'deg'); el.style.setProperty('--ry', (px * 10).toFixed(2) + 'deg');
+        el.style.setProperty('--gx', ((px + .5) * 100).toFixed(1) + '%'); el.style.setProperty('--gy', ((py + .5) * 100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', function () { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  /* Screenshot strips: arrows scroll the native scroller */
+  d.querySelectorAll('.shots').forEach(function (box) {
+    var strip = box.querySelector('.strip');
+    box.querySelectorAll('[data-dir]').forEach(function (b) {
+      b.addEventListener('click', function () { strip.scrollBy({ left: strip.clientWidth * .8 * +b.getAttribute('data-dir'), behavior: reduce ? 'auto' : 'smooth' }); });
+    });
+  });
+
+  /* Sticky header turns solid after the hero */
+  var head = d.querySelector('.top');
+  if (head) { var onS = function () { head.classList.toggle('solid', w.scrollY > 40); }; w.addEventListener('scroll', onS, { passive: true }); onS(); }
+
+  /* Email sign-up (Kit). Kit's reply cannot be read from another site, so a request that went out counts as sent. */
+  var form = d.getElementById('signup');
+  if (form) {
+    var msg = form.querySelector('.msg'), btn = form.querySelector('button');
+    if (!(stack && stack.kitOn())) { form.querySelector('.r').hidden = true; msg.textContent = 'Sign-ups open soon. Meanwhile, write to support@thecullenstudios.com and we’ll add you by hand.'; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.querySelector('.hp').value) return;   // bots fill the hidden field
+      var em = form.querySelector('input[type=email]').value.trim();
+      if (!w.DemoStack.validEmail(em)) { msg.textContent = 'That email address doesn’t look right. Try again?'; return; }
+      btn.disabled = true; msg.textContent = 'Sending…';
+      stack.kitSubmit(em).then(function () { form.classList.add('done'); msg.textContent = 'You’re on the list. Check your inbox to confirm.'; },
+        function () { btn.disabled = false; msg.textContent = 'That didn’t go through. Please try again in a moment.'; });
+    });
+  }
+
+  if (w.Scenes) w.Scenes.start();
+  var y = d.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
+})(window, document);

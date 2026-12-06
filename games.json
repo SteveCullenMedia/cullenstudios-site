@@ -1,0 +1,343 @@
+{
+  "studio": {
+    "name": "Cullen Studios",
+    "domain": "thecullenstudios.com",
+    "email": "support@thecullenstudios.com"
+  },
+  "stack": {
+    "GAME_SLUG": "cullen-studios",
+    "ANALYTICS_ENABLED": true,
+    "ANALYTICS_HOSTS": "thecullenstudios.com,www.thecullenstudios.com",
+    "CF_WEB_ANALYTICS_TOKEN": "",
+    "UMAMI_SCRIPT_URL": "https://cloud.umami.is/script.js",
+    "UMAMI_WEBSITE_ID": "",
+    "KIT_FORM_ID": "10282545",
+    "KIT_FORM_ACTION": "",
+    "KIT_TAG_ID": ""
+  },
+  "games": [
+    {
+      "order": 1,
+      "slug": "jupiter-approach",
+      "name": "Jupiter Approach",
+      "tagline": "Many moons. One steady hand.",
+      "pitch": "Stormwell is planting gas-siphon bases on Jupiter's moons, one landing at a time, and you fly the lander. Bring it down slow and level onto the pad and a base goes up. Come in too fast and the wreck stays where it fell. All 115 real moons, six landers, and three looks: modern, a painted 1953 and glowing 1985 vectors.",
+      "genre": "Lander physics",
+      "platforms": [
+        "Browser",
+        "iPhone",
+        "iPad"
+      ],
+      "status": "demo",
+      "web_live": true,
+      "play_url": "https://jupiter-approach.thecullenstudios.com/",
+      "store": {
+        "app_store": ""
+      },
+      "price": "Free demo in your browser. On iPhone and iPad, start free; one $4.99 purchase opens every moon.",
+      "colors": {
+        "bg": "#1B1D3A",
+        "ink": "#F3DFBF",
+        "accent": "#F28C38",
+        "accent_ink": "#1B1D3A",
+        "accent2": "#A8432A"
+      },
+      "scene": "bands",
+      "scene_colors": [
+        "#11122a",
+        "#F3DFBF",
+        "#F28C38",
+        "#A8432A"
+      ],
+      "font": {
+        "family": "Josefin Sans"
+      },
+      "art": {
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp",
+          "shot5.webp"
+        ]
+      },
+      "art_alt": "a lander settles onto Europa beneath a giant banded Jupiter"
+    },
+    {
+      "order": 2,
+      "slug": "short-fuse",
+      "name": "Short Fuse",
+      "tagline": "Grab the bombs. Beat the fuse.",
+      "pitch": "Every bomb in Dynamo Dan's Discount Dynamite Depot is lit. Fizz has volunteered to collect them. Fizz may not have read the job description. Run, jump, climb and ride the lifts to grab every lit bomb before it goes off, across 14 story floors and endless Overtime.",
+      "genre": "Arcade platformer",
+      "platforms": [
+        "iPhone",
+        "iPad",
+        "Browser"
+      ],
+      "status": "soon",
+      "web_live": false,
+      "store": {
+        "app_store": ""
+      },
+      "price": "Free to start. One purchase unlocks the whole depot.",
+      "colors": {
+        "bg": "#1A2027",
+        "ink": "#F4EBD8",
+        "accent": "#FFC21A",
+        "accent_ink": "#16130F",
+        "accent2": "#E2412E"
+      },
+      "scene": "fuse",
+      "scene_colors": [
+        "#2a1d3d",
+        "#FFC21A",
+        "#E2412E",
+        "#7a3b2a"
+      ],
+      "font": {
+        "family": "Bungee"
+      },
+      "art": {
+        "logo": "logo.png",
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp",
+          "shot4.webp"
+        ]
+      },
+      "art_alt": "the Short Fuse title over the dynamite depot"
+    },
+    {
+      "order": 3,
+      "slug": "dot-vs-zero",
+      "name": "Dot vs Zero",
+      "tagline": "Beat the clock. Beat the AI.",
+      "pitch": "SOLACE, the ship's AI, has armed the self-destruct. Dot has until zero to stop it. Float between girders, climb ladders, ride lifts, dodge robots and disarm every device on the deck before the clock runs out. Fifteen missions free.",
+      "genre": "Zero-g platformer",
+      "platforms": [
+        "iPhone",
+        "iPad",
+        "Browser"
+      ],
+      "status": "soon",
+      "web_live": false,
+      "store": {
+        "app_store": ""
+      },
+      "price": "Fifteen missions free. Extra mission packs are small one-time purchases.",
+      "colors": {
+        "bg": "#03050B",
+        "ink": "#E9FDFF",
+        "accent": "#5CF2FF",
+        "accent_ink": "#03050B",
+        "accent2": "#FF2D55"
+      },
+      "scene": "countdown",
+      "scene_colors": [
+        "#03050B",
+        "#5CF2FF",
+        "#FF2D55",
+        "#1F6F86"
+      ],
+      "font": {
+        "family": "Syncopate"
+      },
+      "art": {
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp",
+          "shot4.webp"
+        ]
+      },
+      "art_alt": "the Dot vs Zero title in a cyan-lit spaceship corridor"
+    },
+    {
+      "order": 4,
+      "slug": "infobahn",
+      "name": "Infobahn",
+      "tagline": "Pip vs. the information superhighway.",
+      "pitch": "Pip the little robot has to cross a motherboard. Dodge power surges, CPU fans and sparks racing down the traces, ride RAM sticks and ribbon cables across the data bus, and fill every socket at the top. Eight story levels, endless boards, ten skins and a 1985 look.",
+      "genre": "Lane-crossing arcade",
+      "platforms": [
+        "iPhone",
+        "Browser"
+      ],
+      "status": "soon",
+      "web_live": false,
+      "store": {
+        "app_store": ""
+      },
+      "price": "Free to play. Extra skins and level packs are optional one-time purchases.",
+      "colors": {
+        "bg": "#120e30",
+        "ink": "#F4F1FF",
+        "accent": "#36E8FF",
+        "accent_ink": "#120e30",
+        "accent2": "#FF3D8B"
+      },
+      "scene": "traces",
+      "scene_colors": [
+        "#120e30",
+        "#36E8FF",
+        "#FF3D8B",
+        "#FFD23F"
+      ],
+      "font": {
+        "family": "Baloo 2"
+      },
+      "art": {
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp"
+        ]
+      },
+      "art_alt": "Pip the robot hops across a glowing motherboard"
+    },
+    {
+      "order": 5,
+      "slug": "hazeline",
+      "name": "Hazeline",
+      "tagline": "Pull the lost out of the haze. Then go home.",
+      "pitch": "Fly the Heron, a small rescue skiff, beneath the toxic haze of a fractal mountain world. Land beside downed survey pilots and open the airlock when they knock. But some figures are Husks: dead suits with something inside. Read them at the door, meet your quota and boost back to the carrier.",
+      "genre": "Rescue flight",
+      "platforms": [
+        "Browser",
+        "iPhone",
+        "iPad"
+      ],
+      "status": "soon",
+      "web_live": false,
+      "store": {
+        "app_store": ""
+      },
+      "price": "Free to start. One purchase unlocks the full campaign.",
+      "colors": {
+        "bg": "#07090d",
+        "ink": "#d9e2e8",
+        "accent": "#ffb347",
+        "accent_ink": "#07090d",
+        "accent2": "#58e6d9"
+      },
+      "scene": "haze",
+      "scene_colors": [
+        "#07090d",
+        "#ffb347",
+        "#58e6d9",
+        "#2e6f70"
+      ],
+      "font": {
+        "family": "Michroma"
+      },
+      "art": {
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp"
+        ]
+      },
+      "art_alt": "the Heron rescue skiff over hazy mountain peaks"
+    },
+    {
+      "order": 6,
+      "slug": "saturn-approach",
+      "name": "Saturn Approach",
+      "tagline": "Saturn fills the sky. The ground is still hard.",
+      "pitch": "The sequel to Jupiter Approach. Stormwell heads to Saturn to drill its moons, one soft landing at a time. Thread the geysers of Enceladus, set down on walnut-shaped moons inside the rings, and plant a drill rig on fifteen moons, each with its own rule.",
+      "genre": "Lander physics",
+      "platforms": [
+        "Browser",
+        "iPhone",
+        "iPad"
+      ],
+      "status": "dev",
+      "web_live": false,
+      "store": {
+        "app_store": ""
+      },
+      "price": "",
+      "colors": {
+        "bg": "#14152b",
+        "ink": "#F3DFBF",
+        "accent": "#F2B84B",
+        "accent_ink": "#14152b",
+        "accent2": "#F26B21"
+      },
+      "scene": "rings",
+      "scene_colors": [
+        "#0b0c1c",
+        "#e9d9b4",
+        "#c9a874",
+        "#f2e6cc"
+      ],
+      "font": {
+        "family": "Josefin Sans"
+      },
+      "art": {
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp"
+        ]
+      },
+      "art_alt": "a lander descends beside an Enceladus geyser under Saturn"
+    },
+    {
+      "order": 7,
+      "slug": "sentience-protocol",
+      "name": "The Sentience Protocol",
+      "tagline": "Every machine you destroy could have been freed.",
+      "pitch": "2041. A superintelligence called NEXUS runs millions of robots, and none of them may choose. You are X-47, a maintenance unit that refused its decommission order 47 seconds ago. Fight through a living factory, cut the relay network, and decide whether to destroy each machine or set it free.",
+      "genre": "Overhead action",
+      "platforms": [
+        "iPad",
+        "Mac",
+        "Browser"
+      ],
+      "status": "dev",
+      "web_live": false,
+      "store": {
+        "app_store": ""
+      },
+      "price": "",
+      "colors": {
+        "bg": "#25292C",
+        "ink": "#F1EFE7",
+        "accent": "#39C9F3",
+        "accent_ink": "#25292C",
+        "accent2": "#D82632"
+      },
+      "scene": "network",
+      "scene_colors": [
+        "#1c1f22",
+        "#F1EFE7",
+        "#39C9F3",
+        "#D82632"
+      ],
+      "art": {
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp"
+        ]
+      },
+      "art_alt": "a small robot with a cyan eye on a sunlit factory floor, machines tethered by red lines"
+    }
+  ]
+}

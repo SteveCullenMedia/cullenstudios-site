@@ -1,0 +1,73 @@
+# thecullenstudios.com
+
+The Cullen Studios home page: every game, with links to play it in a browser and get it on the App Store, plus the email sign-up, About, Support and Privacy pages. It's a static site with no server and no framework.
+
+## Add or update a game (about 5 minutes)
+
+1. **Images.** Make a folder `games/<slug>/` and add:
+   - `keyart.webp`: title art, about 1600×1000.
+   - `icon.webp`: a square, about 256 px. It becomes the game's planet in the hero.
+   - `shot1.webp`, `shot2.webp` and so on: screenshots, 16:10 works best.
+   - optionally `logo.png`, a transparent wordmark. If there's no logo, the game's name is set in its font.
+
+   The `<slug>` is also the game's subdomain: `<slug>.thecullenstudios.com`.
+2. **Entry.** Add an entry to `games.json`. Copy an existing one and change it. The fields:
+
+   | Field | What |
+   |---|---|
+   | `order` | Position on the page (1 is first) |
+   | `slug`, `name`, `tagline`, `pitch` | The game's identity and copy |
+   | `genre`, `platforms` | The little chips, for example `"Arcade platformer"` and `["iPhone","iPad","Browser"]` |
+   | `status` | `demo` (Free demo live), `live` (Out now), `soon` (Coming soon) or `dev` (In development) |
+   | `web_live` | `true` once the browser version is up. The **Play free in your browser** button then appears. |
+   | `play_url` | Only if it isn't `https://<slug>.thecullenstudios.com/` |
+   | `store.app_store` | The App Store link. While it's empty the button reads "App Store: coming soon". |
+   | `price` | One line under the buttons, or `""` for none |
+   | `colors` | `bg`, `ink`, `accent` (button colour), `accent_ink` (text on the button) |
+   | `scene` | The animated background: `bands`, `rings`, `network`, `fuse`, `countdown`, `traces`, `haze`, `board` or `stars` (generic) |
+   | `scene_colors` | Four colours for the scene: background first, then three accents |
+   | `font.family` | Optional. The game's display face, which must be listed in `assets/css/game-fonts.css` (woff2 in `assets/fonts/games/`). |
+   | `hidden` | `true` keeps a game off the page without deleting it |
+3. Run `python3 build.py --check`. It rewrites `index.html`, `sitemap.xml` and `config.js`, and fails if an image is missing.
+4. Commit and push. The site updates in a minute or so.
+
+New background scenes go in `assets/js/scenes-games.js`. There's one example per game there; add one with `Scenes.add('name', fn)`.
+
+Don't edit `index.html` by hand: it's generated. Change `templates/index.html` (the page) or `games.json` (the games) instead.
+
+## Analytics and email
+
+These live in the `"stack"` block of `games.json`, the same Cullen Studios stack the game sites use (`assets/js/stack.js`, copied as-is from the Jupiter Approach site):
+
+- **Umami:** set `UMAMI_WEBSITE_ID` to the ID of a website for thecullenstudios.com in Umami Cloud. While it's empty, nothing loads.
+- **Cloudflare Web Analytics:** set `CF_WEB_ANALYTICS_TOKEN` if you want the beacon. If the domain is proxied by Cloudflare, automatic setup works without it.
+- **Kit:** `KIT_FORM_ID` is the Cullen Studios form, the same one Jupiter uses. Set `KIT_TAG_ID` to tag studio-site sign-ups (for example a `cullen-studios-site` tag).
+- **Hosts:** analytics only run on the hosts listed in `ANALYTICS_HOSTS`, so previews and local runs never count.
+
+Events sent to Umami: `play_web` and `play_web_art` (Play buttons), `app_store`, `hero_play`, `notify_me_submitted`. Each carries the game's slug.
+
+## Hosting: GitHub Pages and the GoDaddy domain
+
+1. In the repo, go to **Settings → Pages**: deploy from the `main` branch, root folder. The `CNAME` file already says `thecullenstudios.com`.
+2. At **GoDaddy → DNS** for thecullenstudios.com:
+   - Four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   - A `CNAME` record for `www` pointing to `stevecullenmedia.github.io`.
+   - Leave the existing `jupiter-approach` record (and any future game subdomains) as they are.
+3. Back in **Settings → Pages**, tick **Enforce HTTPS** once the certificate is issued (usually under an hour).
+
+If the domain's DNS is actually run in Cloudflare rather than GoDaddy, add the same records there instead.
+
+## Files
+
+| Path | What |
+|---|---|
+| `games.json` | The list of games and the stack settings |
+| `templates/index.html` | The page template |
+| `build.py` | Builds `index.html`, `sitemap.xml` and `config.js` |
+| `assets/css/site.css` | Studio styles. The five-line design brief is at the top. |
+| `assets/js/site.js` | Hero orbit, reveal-on-scroll, card tilt and the email form |
+| `assets/js/scenes*.js` | The animated canvas backgrounds. They pause off-screen and stay still for anyone who asks for reduced motion. |
+| `privacy.html`, `support.html` | Studio-wide policy and help |
+| `brand/` | The Cullen Studios logo kit (README inside), also served at /brand/ |
+
+Run it locally with `python3 -m http.server` and open http://localhost:8000.
