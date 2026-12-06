@@ -247,7 +247,9 @@
           "shot1.webp",
           "shot2.webp",
           "shot3.webp"
-        ]
+        ],
+        "clip": "play.mp4",
+        "poster": "poster.webp"
       },
       "art_alt": "Pip the robot hops across a glowing motherboard"
     },
@@ -290,10 +292,12 @@
         "icon": "icon.webp",
         "keyart": "keyart.webp",
         "shots": [
-          "shot1.webp",
           "shot2.webp",
+          "shot1.webp",
           "shot3.webp"
-        ]
+        ],
+        "clip": "play.mp4",
+        "poster": "poster.webp"
       },
       "art_alt": "the Heron rescue skiff over hazy mountain peaks"
     },
