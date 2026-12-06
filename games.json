@@ -105,7 +105,8 @@
           "shot1.webp"
         ],
         "clip": "play.mp4",
-        "poster": "poster.webp"
+        "poster": "poster.webp",
+        "logo": "logo.png"
       },
       "art_alt": "X-47, an off-white maintenance robot with a cyan visor, grips a pulse pistol in a dark robot factory while the crimson ring of NEXUS glows behind him.",
       "font": {

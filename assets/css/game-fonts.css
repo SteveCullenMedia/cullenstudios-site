@@ -10,3 +10,4 @@
 #hazeline h3{text-transform:uppercase;letter-spacing:.18em}
 #infobahn h3{font-weight:800;text-transform:lowercase}
 #sentience-protocol h3{text-transform:uppercase;letter-spacing:.03em;line-height:.95}
+#sentience-protocol .logo{max-height:118px;max-width:min(100%,460px)}
