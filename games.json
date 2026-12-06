@@ -58,9 +58,10 @@
         "shots": [
           "shot1.webp",
           "shot2.webp",
-          "shot3.webp",
-          "shot5.webp"
-        ]
+          "shot3.webp"
+        ],
+        "clip": "play.mp4",
+        "poster": "poster.webp"
       },
       "art_alt": "a lander settles onto Europa beneath a giant banded Jupiter"
     },
@@ -297,9 +298,11 @@
         "keyart": "keyart.webp",
         "shots": [
           "shot1.webp",
-          "shot2.webp",
-          "shot3.webp"
-        ]
+          "shot3.webp",
+          "shot2.webp"
+        ],
+        "clip": "play.mp4",
+        "poster": "poster.webp"
       },
       "art_alt": "a lander descends beside an Enceladus geyser under Saturn"
     },
