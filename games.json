@@ -171,16 +171,17 @@
       "pitch": "Every bomb in Dynamo Dan's Discount Dynamite Depot is lit. Fizz has volunteered to collect them. Fizz may not have read the job description. Run, jump, climb and ride the lifts to grab every lit bomb before it goes off, across 14 story floors and endless Overtime.",
       "genre": "Arcade platformer",
       "platforms": [
+        "Browser",
         "iPhone",
         "iPad",
-        "Browser"
+        "Mac"
       ],
-      "status": "soon",
-      "web_live": false,
+      "status": "demo",
+      "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "Free to start. One purchase unlocks the whole depot.",
+      "price": "Free demo in your browser: the first three levels and the Daily floor. On iPad, iPhone and Mac, start free; one $4.99 purchase unlocks the whole depot.",
       "colors": {
         "bg": "#1A2027",
         "ink": "#F4EBD8",
