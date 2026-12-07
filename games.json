@@ -14,7 +14,7 @@
     "COUNTER_URL": "https://pulse.thecullenstudios.com/e",
     "KIT_FORM_ID": "10282545",
     "KIT_FORM_ACTION": "",
-    "KIT_TAG_ID": ""
+    "KIT_TAG_ID": "26991908"
   },
   "games": [
     {
@@ -220,15 +220,15 @@
       "pitch": "Pip the little robot has to cross a motherboard. Dodge power surges, CPU fans and sparks racing down the traces, ride RAM sticks and ribbon cables across the data bus, and fill every socket at the top. Eight story levels, endless boards, ten skins and a 1985 look.",
       "genre": "Lane-crossing arcade",
       "platforms": [
-        "iPhone",
-        "Browser"
+        "Browser",
+        "iPhone"
       ],
-      "status": "soon",
-      "web_live": false,
+      "status": "demo",
+      "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "Free to play. Extra skins and level packs are optional one-time purchases.",
+      "price": "Free demo in your browser. On iPhone and iPad, all eight levels and Endless are free; one $2.99 unlock adds eight more skins and the Dark Web pack.",
       "colors": {
         "bg": "#120e30",
         "ink": "#F4F1FF",

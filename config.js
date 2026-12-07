@@ -9,5 +9,5 @@ window.SITE = {
  "COUNTER_URL": "https://pulse.thecullenstudios.com/e",
  "KIT_FORM_ID": "10282545",
  "KIT_FORM_ACTION": "",
- "KIT_TAG_ID": ""
+ "KIT_TAG_ID": "26991908"
 };
