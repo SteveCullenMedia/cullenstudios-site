@@ -123,16 +123,16 @@
       "pitch": "SOLACE, the ship's AI, has armed the self-destruct. Dot has until zero to stop it. Float between girders, climb ladders, ride lifts, dodge robots and disarm every device on the deck before the clock runs out. Fifteen missions free.",
       "genre": "Zero-g platformer",
       "platforms": [
+        "Browser",
         "iPhone",
-        "iPad",
-        "Browser"
+        "iPad"
       ],
-      "status": "soon",
-      "web_live": false,
+      "status": "demo",
+      "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "Fifteen missions free. Extra mission packs are small one-time purchases.",
+      "price": "Free demo in your browser: the first three missions and the Daily Deck. On iPad and iPhone, start free; one purchase unlocks the rest.",
       "colors": {
         "bg": "#03050B",
         "ink": "#E9FDFF",
