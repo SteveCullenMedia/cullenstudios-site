@@ -319,12 +319,12 @@
         "iPhone",
         "iPad"
       ],
-      "status": "soon",
-      "web_live": false,
+      "status": "demo",
+      "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "Free to start. One purchase unlocks the full campaign.",
+      "price": "Free demo in your browser: the first two missions. On iPad and iPhone, start free; one purchase unlocks the full campaign.",
       "colors": {
         "bg": "#07090d",
         "ink": "#d9e2e8",
