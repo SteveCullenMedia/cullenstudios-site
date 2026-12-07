@@ -12,6 +12,14 @@
     if (a) track(a.getAttribute('data-ev'), { game: a.getAttribute('data-game') || '' });
   });
 
+  /* game_read: someone actually looked at a game, at most once per game per visit. Its clip played 3+ seconds while on screen, or they scrolled/swiped its screenshot strip. */
+  var read = {};
+  function gameRead(el, how) {
+    var sec = el && el.closest && el.closest('section.game'), g = sec && sec.id;
+    if (!g || read[g]) return;
+    read[g] = 1; track('game_read', { game: g, how: how });
+  }
+
   /* Hero: the games orbit the studio mark along the swoosh's angle. Front worlds pass over the mark, back ones under it. */
   var orbit = d.getElementById('orbit');
   if (orbit) {
@@ -59,6 +67,8 @@
 
   /* Gameplay clips: play muted while on screen, pause when not. With reduced motion they wait for a tap. */
   d.querySelectorAll('.clip video').forEach(function (v) {
+    var lt = 0, got = 0;   // seconds actually played (the loop restarting or a seek does not count)
+    v.addEventListener('timeupdate', function () { var dt = v.currentTime - lt; lt = v.currentTime; if (!v.paused && dt > 0 && dt < 1) got += dt; if (got >= 3) gameRead(v, 'clip'); });
     if (reduce || !('IntersectionObserver' in w)) { v.controls = true; v.preload = 'metadata'; return; }
     new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } else v.pause(); });
@@ -68,6 +78,7 @@
   /* Screenshot strips: arrows scroll the native scroller */
   d.querySelectorAll('.shots').forEach(function (box) {
     var strip = box.querySelector('.strip');
+    strip.addEventListener('scroll', function () { if (strip.scrollLeft > 8) gameRead(strip, 'shots'); }, { passive: true });
     box.querySelectorAll('[data-dir]').forEach(function (b) {
       b.addEventListener('click', function () { strip.scrollBy({ left: strip.clientWidth * .8 * +b.getAttribute('data-dir'), behavior: reduce ? 'auto' : 'smooth' }); });
     });
