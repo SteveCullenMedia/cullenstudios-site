@@ -58,12 +58,12 @@
       if (w.umami && typeof w.umami.track === 'function') w.umami.track(name, p); else if (q.length < 40) q.push([name, p]);   // events before the script arrives wait in a short queue
     } catch (e) {}
   }
-  function report() { var d = secs - rep; if (d > 0 && d <= 3600) { rep = secs; track('play_time', { s: d }); } }   // seconds played since the last report
+  function report() { if (!on) return; while (secs - rep > 0) { var d = Math.min(secs - rep, 3600); rep += d; count('play_time', { s: d }); } }   // seconds played since the last report (our counter only, in chunks of at most an hour)
   function tick() {
     if (!pl || (document.hidden)) return;
     secs++;
     var ms = [1, 3, 5, 10, 20, 30];
-    for (var i = 0; i < ms.length; i++) if (secs >= ms[i] * 60 && !marks[ms[i]]) { marks[ms[i]] = 1; track('play_minutes', { m: ms[i] }); }
+    for (var i = 0; i < ms.length; i++) if (secs >= ms[i] * 60 && !marks[ms[i]]) { marks[ms[i]] = 1; if (on) count('play_minutes', { m: ms[i] }); }
   }
   function playing(b) {   // the game says the player is flying / playing right now (true) or is not (false: landed, crashed, paused, in a menu)
     try {
