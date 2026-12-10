@@ -93,7 +93,7 @@
     hg.addColorStop(0, g.rgba(c[3], .55)); hg.addColorStop(1, g.rgba(c[3], 0)); x.fillStyle = hg; x.beginPath(); x.arc(hub.x, hub.y, pul * 3, 0, TAU); x.fill();
   });
 
-  // Short Fuse: hazard stripes along the floor, girders, and a fuse burning across the band, throwing sparks.
+  // Dan's Depot (slug short-fuse): hazard stripes along the floor, girders, and a fuse burning across the band, throwing sparks.
   S.add('fuse', function (g) {
     var x = g.ctx, c = g.c, W = g.w, H = g.h, t = g.t, s = g.state, i;
     if (!s.sp) s.sp = [];
