@@ -265,19 +265,19 @@
       "slug": "saturn-approach",
       "name": "Saturn Approach",
       "tagline": "Saturn fills the sky. The ground is still hard.",
-      "pitch": "The sequel to Jupiter Approach. Stormwell heads to Saturn to drill its moons, one soft landing at a time. Thread the geysers of Enceladus, set down on walnut-shaped moons inside the rings, and plant a drill rig on fifteen moons, each with its own rule.",
+      "pitch": "The sequel to Jupiter Approach. Stormwell heads to Saturn to drill its moons, one soft landing at a time. Thread the geysers of Enceladus, set down on walnut-shaped moons inside the rings, and plant a drill rig on fifteen moons, each with its own rule. Start every pilot where they all start: on Luna, with Earth overhead.",
       "genre": "Lander physics",
       "platforms": [
         "Browser",
         "iPhone",
         "iPad"
       ],
-      "status": "dev",
-      "web_live": false,
+      "status": "demo",
+      "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "",
+      "price": "Free demo in your browser: Enceladus and the Luna flight school.",
       "colors": {
         "bg": "#14152b",
         "ink": "#F3DFBF",
@@ -300,13 +300,13 @@
         "keyart": "keyart.webp",
         "shots": [
           "shot1.webp",
-          "shot3.webp",
-          "shot2.webp"
+          "shot2.webp",
+          "shot3.webp"
         ],
         "clip": "play.mp4",
         "poster": "poster.webp"
       },
-      "art_alt": "a lander descends beside an Enceladus geyser under Saturn"
+      "art_alt": "a lander drops toward a cratered moon under a ringed Saturn"
     },
     {
       "order": 7,
