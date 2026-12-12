@@ -4,6 +4,12 @@
   var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var S = w.SITE || {};
 
+  /* The game was renamed: old #sentience-protocol links go to its new section. */
+  if (w.location.hash === '#sentience-protocol') {
+    try { w.history.replaceState(null, '', '#x47-unbound'); } catch (e) {}
+    var moved = d.getElementById('x47-unbound'); if (moved) moved.scrollIntoView();
+  }
+
   /* Analytics + Kit (shared Cullen Studios stack; off until config.js fills it in) */
   var stack = w.DemoStack ? w.DemoStack.config(S).start({ visits: false }) : null;
   function track(n, p) { try { if (stack) stack.track(n, p); } catch (e) {} }

@@ -66,6 +66,7 @@ def band(g, i, domain):
         imgs = clip + "".join(f'<img src="{base}{E(s)}" alt="{E(g["name"])} screenshot {n + 1}" loading="lazy">' for n, s in enumerate(shots))
         arrows = '<div class="arw"><button type="button" data-dir="-1" aria-label="Previous screenshots">&larr;</button><button type="button" data-dir="1" aria-label="Next screenshots">&rarr;</button></div>' if len(shots) + (2 if clip else 0) > 3 else ""
         strip = f'<div class="shots"><div class="strip" tabindex="0" aria-label="{E(g["name"])} screenshots">{imgs}</div>{arrows}</div>'
+    site = f'<p class="gsite"><a href="{E(g["site_url"])}" data-ev="game_site" data-game="{E(g["slug"])}">{E(g["name"])} website &rarr;</a></p>' if g.get("site_url") else ""
     price = f'<p class="price">{E(g["price"])}</p>' if g.get("price") else ""
     return f'''
     <section class="game{' flip' if i % 2 else ''}" id="{E(g['slug'])}" style="{E(style)}" aria-label="{E(g['name'])}">
@@ -80,6 +81,7 @@ def band(g, i, domain):
           {buttons(g, domain)}
           </div>
           {price}
+          {site}
         </div>
         <div class="art reveal d1">
           <div class="tilt"><img src="{base}{E(key)}" alt="{E(g['name'])}: {E(g.get('art_alt', 'game art'))}" loading="lazy">{playlink}</div>

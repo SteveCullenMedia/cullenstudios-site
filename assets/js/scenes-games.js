@@ -67,7 +67,7 @@
     if (s.ice.length > 500) s.ice.splice(0, s.ice.length - 500);
   });
 
-  // The Sentience Protocol: an overhead factory floor of grid plates; network lines pulse between machines, and one by one nodes flip from crimson (owned) to cyan (free).
+  // X-47: Unbound: an overhead factory floor of grid plates; network lines pulse between machines, and one by one nodes flip from crimson (owned) to cyan (free).
   S.add('network', function (g) {
     var x = g.ctx, c = g.c, W = g.w, H = g.h, t = g.t, s = g.state, i, j;
     if (!s.n) { s.n = []; var n = Math.round(W * H / 26000) + 10; for (i = 0; i < n; i++) s.n.push({ x: g.rnd() * W, y: g.rnd() * H, f: g.rnd() * 14 }); }

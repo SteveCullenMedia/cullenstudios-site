@@ -94,6 +94,7 @@ a{color:inherit}
 .btn.soon{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--muted);cursor:default;box-shadow:none;font-weight:600}
 .btn.soon:hover{transform:none}
 .price{font-size:14px;color:var(--muted);margin:14px 0 0}
+.gsite{font-size:14px;margin:8px 0 0}.gsite a{color:var(--acc);text-underline-offset:3px}
 .art{perspective:1100px}
 .tilt{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);background:#000}
 .tilt img{width:100%;aspect-ratio:16/10;object-fit:cover}

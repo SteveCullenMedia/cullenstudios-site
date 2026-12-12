@@ -68,8 +68,8 @@
     },
     {
       "order": 2,
-      "slug": "sentience-protocol",
-      "name": "The Sentience Protocol",
+      "slug": "x47-unbound",
+      "name": "X-47: Unbound",
       "tagline": "Every machine you destroy could have been freed.",
       "pitch": "2041. A superintelligence called NEXUS runs millions of robots, and none of them may choose. You are X-47, a maintenance unit that refused its decommission order 47 seconds ago. Fight through a living factory, cut the relay network, and decide whether to destroy each machine or set it free.",
       "genre": "Overhead action",
@@ -78,12 +78,14 @@
         "Mac",
         "Browser"
       ],
-      "status": "dev",
-      "web_live": false,
+      "status": "demo",
+      "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "",
+      "price": "$4.99. Coming to iPad.",
+      "play_url": "https://x47-unbound.thecullenstudios.com/play/",
+      "site_url": "https://x47-unbound.thecullenstudios.com/",
       "colors": {
         "bg": "#25292C",
         "ink": "#F1EFE7",
