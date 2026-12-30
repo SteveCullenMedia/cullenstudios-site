@@ -26,21 +26,36 @@
     read[g] = 1; track('game_read', { game: g, how: how });
   }
 
-  /* Hero: the games orbit the studio mark along the swoosh's angle. Front worlds pass over the mark, back ones under it. */
+  /* Hero: the games orbit the studio mark along the swoosh's angle. Front worlds pass over the mark, back ones under it.
+     They start (and, with reduced motion, stay) where no name hides another or goes far under the mark.
+     They keep an equal distance along the ring (not an equal angle, which crowds the ring's two ends), and get smaller as the studio makes more of them. */
   var orbit = d.getElementById('orbit');
   if (orbit) {
-    var worlds = [].slice.call(orbit.querySelectorAll('.world')), n = worlds.length, spin = 0, speed = reduce ? 0 : .11, hover = false;
+    var worlds = [].slice.call(orbit.querySelectorAll('.world')), n = worlds.length, spin = -.24, speed = reduce ? 0 : .11, hover = false;
+    orbit.style.setProperty('--many', Math.min(1, Math.sqrt(7 / n)).toFixed(3));
     orbit.addEventListener('pointerenter', function () { hover = true; });
     orbit.addEventListener('pointerleave', function () { hover = false; });
     orbit.addEventListener('focusin', function () { hover = true; });
     orbit.addEventListener('focusout', function () { hover = false; });
-    var tilt = -0.42, cos = Math.cos(tilt), sin = Math.sin(tilt), last = 0;
+    var tilt = -0.42, cos = Math.cos(tilt), sin = Math.sin(tilt), last = 0, ring = { W: 0, H: 0 }, STEPS = 360;
+    /* The ring for this size of stage: at[i] is how far along it (0 to 1) the angle i/STEPS of a turn lies. */
+    var measure = function (W, H) {
+      var small = W < 520 && w.innerWidth <= 860, rx = W * (small ? .4 : .47), ry = small ? H * .4 : Math.min(H * .32, W * .3), at = [0], i, a, b;
+      for (i = 1; i <= STEPS; i++) { a = (i - 1) / STEPS * Math.PI * 2; b = i / STEPS * Math.PI * 2; at[i] = at[i - 1] + Math.hypot((Math.cos(b) - Math.cos(a)) * rx, (Math.sin(b) - Math.sin(a)) * ry); }
+      for (i = 0, b = at[STEPS] || 1; i <= STEPS; i++) at[i] /= b;
+      ring = { W: W, H: H, rx: rx, ry: ry, at: at };
+    };
+    var angle = function (u) {
+      u -= Math.floor(u); var lo = 0, hi = STEPS, mid;
+      while (hi - lo > 1) { mid = (lo + hi) >> 1; if (ring.at[mid] <= u) lo = mid; else hi = mid; }
+      return (lo + (u - ring.at[lo]) / ((ring.at[hi] - ring.at[lo]) || 1)) / STEPS * Math.PI * 2;
+    };
     var place = function (now) {
       var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
       var target = hover ? speed * .12 : speed; place.v = (place.v || speed) + (target - (place.v || speed)) * Math.min(1, dt * 4); spin += place.v * dt;
-      var W = orbit.clientWidth, H = orbit.clientHeight, rx = W * (W < 520 ? .38 : .47), ry = Math.min(H * .29, W * .25);
+      var W = orbit.clientWidth, H = orbit.clientHeight; if (W !== ring.W || H !== ring.H) measure(W, H);
       for (var i = 0; i < n; i++) {
-        var a = spin + i / n * Math.PI * 2, ex = Math.cos(a) * rx, ey = Math.sin(a) * ry;
+        var a = angle(spin / (Math.PI * 2) + i / n), ex = Math.cos(a) * ring.rx, ey = Math.sin(a) * ring.ry;
         var x = W / 2 + ex * cos - ey * sin, y = H / 2 + ex * sin + ey * cos, depth = (Math.sin(a) + 1) / 2;   // 0 back, 1 front
         var s = .62 + depth * .5, el = worlds[i];
         el.style.transform = 'translate(' + (x).toFixed(1) + 'px,' + (y).toFixed(1) + 'px) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
@@ -92,6 +107,10 @@
 
   /* The title ribbon only runs while it's on screen: smoother scrolling (Safari) and less battery */
   var rib = d.querySelector('.ribbon');
+  if (rib) {   // the names are in it twice, for the loop: the same pace however many there are, and once each where it stands still
+    var names = rib.querySelectorAll('a'), half = names.length / 2; rib.querySelector('.run').style.animationDuration = (half * 5.7).toFixed(1) + 's';
+    for (var ri = half; ri < names.length; ri++) { names[ri].setAttribute('aria-hidden', 'true'); names[ri].tabIndex = -1; if (reduce) names[ri].style.display = 'none'; }
+  }
   if (rib && 'IntersectionObserver' in w) new IntersectionObserver(function (es) { rib.classList.toggle('off', !es[0].isIntersecting); }).observe(rib);
 
   /* Sticky header turns solid after the hero */

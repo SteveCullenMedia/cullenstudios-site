@@ -29,11 +29,11 @@
         "iPhone",
         "iPad"
       ],
-      "status": "demo",
+      "status": "live",
       "web_live": true,
       "play_url": "https://jupiter-approach.thecullenstudios.com/",
       "store": {
-        "app_store": ""
+        "app_store": "https://apps.apple.com/us/app/jupiter-approach/id6843090135"
       },
       "price": "Free demo in your browser. On iPhone and iPad, start free; one $4.99 purchase opens every moon.",
       "colors": {
@@ -68,6 +68,107 @@
     },
     {
       "order": 2,
+      "slug": "the-ninth-gun",
+      "name": "The Ninth Gun",
+      "tagline": "One cargo. Get it across.",
+      "pitch": "Nine guns were made to stop the machines. This is the last one. Bolt it to a train, a truck, an aircraft or an icebreaker, and keep one sealed car with one warm light alive across a continent the machines have taken. Fire in bursts, lead your shots, and mind the wreckage: whatever you shoot down lands on something.",
+      "genre": "Side-scrolling shooter",
+      "platforms": [
+        "Browser",
+        "iPhone",
+        "iPad"
+      ],
+      "status": "soon",
+      "web_live": false,
+      "store": {
+        "app_store": ""
+      },
+      "price": "Coming to your browser, iPad and iPhone.",
+      "colors": {
+        "bg": "#0B0F17",
+        "ink": "#FFF4E0",
+        "accent": "#FF7A1F",
+        "accent_ink": "#0B0F17",
+        "accent2": "#7FD1CB"
+      },
+      "scene": "tracers",
+      "scene_colors": [
+        "#0B0F17",
+        "#FF7A1F",
+        "#FFF4E0",
+        "#3A2F4E"
+      ],
+      "font": {
+        "family": "Big Shoulders Stencil"
+      },
+      "art": {
+        "logo": "logo.svg",
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp",
+          "shot4.webp"
+        ],
+        "clip": "play.mp4",
+        "poster": "poster.webp"
+      },
+      "art_alt": "an armoured train runs along the coast at sunset, its twin-barrelled gun firing up into a burning sky as a machine bursts apart",
+      "play_url": "https://thecullenstudios.com/#the-ninth-gun"
+    },
+    {
+      "order": 3,
+      "slug": "moving-parts",
+      "name": "Moving Parts",
+      "tagline": "Outthink the elements.",
+      "pitch": "A puzzle game made of glass windows. You never touch the water, only the glass that holds it. Slide a window, or resize a tank, and the elements answer: water pours and levels, light turns in a pool, fire burns for good, wind pushes, sand heaps. 42 handmade puzzles, no timers, and three hints on every one.",
+      "genre": "Physics puzzle",
+      "platforms": [
+        "Browser",
+        "iPhone",
+        "iPad"
+      ],
+      "status": "soon",
+      "web_live": false,
+      "play_url": "https://thecullenstudios.com/#moving-parts",
+      "store": {
+        "app_store": ""
+      },
+      "price": "Coming to your browser, iPhone and iPad. Start free with 15 puzzles; one $4.99 purchase opens all 42.",
+      "colors": {
+        "bg": "#070B24",
+        "ink": "#FFF4E2",
+        "accent": "#F5B83D",
+        "accent_ink": "#14100A",
+        "accent2": "#2FD6D0"
+      },
+      "scene": "glass",
+      "scene_colors": [
+        "#070B24",
+        "#FFC45E",
+        "#2FD6D0",
+        "#FFF4E2"
+      ],
+      "font": {
+        "family": "Fraunces"
+      },
+      "art": {
+        "logo": "logo.png",
+        "icon": "icon.webp",
+        "keyart": "keyart.webp",
+        "shots": [
+          "shot1.webp",
+          "shot2.webp",
+          "shot3.webp"
+        ],
+        "clip": "play.mp4",
+        "poster": "poster.webp"
+      },
+      "art_alt": "a sun made of thousands of golden sparks; where a sheet of glass stands in front of it, the same sun is water"
+    },
+    {
+      "order": 4,
       "slug": "x47-unbound",
       "name": "X-47: Unbound",
       "tagline": "Every machine you destroy could have been freed.",
@@ -118,7 +219,7 @@
       }
     },
     {
-      "order": 3,
+      "order": 5,
       "slug": "dot-vs-zero",
       "name": "Dot vs Zero",
       "tagline": "Beat the clock. Beat the AI.",
@@ -166,7 +267,7 @@
       "art_alt": "Dot, a little astronaut in a white suit, leaps across a spaceship deck toward a blinking red device while SOLACE’s red eye watches from above."
     },
     {
-      "order": 4,
+      "order": 6,
       "slug": "dans-depot",
       "name": "Dan's Depot",
       "tagline": "Grab the bombs. Beat the fuse.",
@@ -216,7 +317,7 @@
       "art_alt": "Fizz, in a yellow hard hat, sprints out of a dynamite depot clutching a lit bomb, with dozens more fizzing on the girders behind him."
     },
     {
-      "order": 5,
+      "order": 7,
       "slug": "infobahn",
       "name": "Infobahn",
       "tagline": "Pip vs. the information superhighway.",
@@ -263,7 +364,7 @@
       "art_alt": "Pip the robot hops across a glowing motherboard"
     },
     {
-      "order": 6,
+      "order": 8,
       "slug": "saturn-approach",
       "name": "Saturn Approach",
       "tagline": "Saturn fills the sky. The ground is still hard.",
@@ -311,7 +412,7 @@
       "art_alt": "a lander drops toward a cratered moon under a ringed Saturn"
     },
     {
-      "order": 7,
+      "order": 9,
       "slug": "hazeline",
       "name": "Hazeline",
       "tagline": "Pull the lost out of the haze. Then go home.",
