@@ -129,13 +129,14 @@
         "iPhone",
         "iPad"
       ],
-      "status": "soon",
-      "web_live": false,
-      "play_url": "https://thecullenstudios.com/#moving-parts",
+      "status": "demo",
+      "web_live": true,
+      "play_url": "https://moving-parts.thecullenstudios.com/play/",
+      "site_url": "https://moving-parts.thecullenstudios.com/",
       "store": {
         "app_store": ""
       },
-      "price": "Coming to your browser, iPhone and iPad. Start free with 15 puzzles; one $4.99 purchase opens all 42.",
+      "price": "Free demo in your browser: 11 puzzles. Coming to iPhone and iPad: start free with 15; one $4.99 purchase opens all 42.",
       "colors": {
         "bg": "#070B24",
         "ink": "#FFF4E2",
