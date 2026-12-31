@@ -78,12 +78,12 @@
         "iPhone",
         "iPad"
       ],
-      "status": "soon",
-      "web_live": false,
+      "status": "demo",
+      "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "Coming to your browser, iPad and iPhone.",
+      "price": "Free in your browser: Nights 1 and 2 and the Daily Raid. Coming to iPad and iPhone.",
       "colors": {
         "bg": "#0B0F17",
         "ink": "#FFF4E0",
@@ -114,8 +114,7 @@
         "clip": "play.mp4",
         "poster": "poster.webp"
       },
-      "art_alt": "an armoured train runs along the coast at sunset, its twin-barrelled gun firing up into a burning sky as a machine bursts apart",
-      "play_url": "https://thecullenstudios.com/#the-ninth-gun"
+      "art_alt": "an armoured train runs along the coast at sunset, its twin-barrelled gun firing up into a burning sky as a machine bursts apart"
     },
     {
       "order": 3,
