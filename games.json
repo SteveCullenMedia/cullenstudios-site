@@ -175,16 +175,15 @@
       "pitch": "2041. A superintelligence called NEXUS runs millions of robots, and none of them may choose. You are X-47, a maintenance unit that refused its decommission order 47 seconds ago. Fight through a living factory, cut the relay network, and decide whether to destroy each machine or set it free.",
       "genre": "Overhead action",
       "platforms": [
-        "iPad",
-        "Mac",
-        "Browser"
+        "Browser",
+        "iPad"
       ],
       "status": "demo",
       "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "$4.99. Coming to iPad.",
+      "price": "Free demo in your browser: Level 1. Coming to iPad. Planned price: $4.99, once.",
       "play_url": "https://x47-unbound.thecullenstudios.com/play/",
       "site_url": "https://x47-unbound.thecullenstudios.com/",
       "colors": {
@@ -235,7 +234,7 @@
       "store": {
         "app_store": ""
       },
-      "price": "Free demo in your browser: the first three missions and the Daily Deck. On iPad and iPhone, start free; one purchase unlocks the rest.",
+      "price": "Free demo in your browser: missions 1 to 5 and the Daily Deck. On iPad and iPhone, start free; one purchase unlocks the rest.",
       "colors": {
         "bg": "#03050B",
         "ink": "#E9FDFF",
@@ -271,7 +270,7 @@
       "slug": "dans-depot",
       "name": "Dan's Depot",
       "tagline": "Grab the bombs. Beat the fuse.",
-      "pitch": "Every bomb in Dynamo Dan's Discount Dynamite Depot is lit. Fizz has volunteered to collect them. Fizz may not have read the job description. Run, jump, climb and ride the lifts to grab every lit bomb before it goes off, across 14 story floors and endless Overtime.",
+      "pitch": "Every bomb in Dynamo Dan's Discount Dynamite Depot is lit. Fizz has volunteered to collect them. Fizz may not have read the job description. Run, jump, climb and ride the lifts to grab every lit bomb before it goes off, across 15 floors and endless Overtime.",
       "genre": "Arcade platformer",
       "platforms": [
         "Browser",
@@ -325,14 +324,15 @@
       "genre": "Lane-crossing arcade",
       "platforms": [
         "Browser",
-        "iPhone"
+        "iPhone",
+        "iPad"
       ],
       "status": "demo",
       "web_live": true,
       "store": {
         "app_store": ""
       },
-      "price": "Free demo in your browser. On iPhone and iPad, all eight levels and Endless are free; one $2.99 unlock adds eight more skins and the Dark Web pack.",
+      "price": "Free demo in your browser: the first two levels. On iPhone and iPad, all eight levels and Endless are free; one $2.99 unlock adds eight more skins and the Dark Web pack.",
       "colors": {
         "bg": "#120e30",
         "ink": "#F4F1FF",
@@ -368,7 +368,7 @@
       "slug": "saturn-approach",
       "name": "Saturn Approach",
       "tagline": "Saturn fills the sky. The ground is still hard.",
-      "pitch": "The sequel to Jupiter Approach. Stormwell heads to Saturn to drill its moons, one soft landing at a time. Thread the geysers of Enceladus, set down on walnut-shaped moons inside the rings, and plant a drill rig on fifteen moons, each with its own rule. Start every pilot where they all start: on Luna, with Earth overhead.",
+      "pitch": "The sequel to Jupiter Approach. Stormwell heads to Saturn to drill its moons, one soft landing at a time. Thread the geysers of Enceladus, set down on walnut-shaped moons inside the rings, and plant a drill rig on 16 moons with seven landers. Start every pilot where they all start: on Luna, with Earth overhead.",
       "genre": "Lander physics",
       "platforms": [
         "Browser",
@@ -380,7 +380,7 @@
       "store": {
         "app_store": ""
       },
-      "price": "Free demo in your browser: Enceladus and the Luna flight school.",
+      "price": "Free demo in your browser: Enceladus and its three missions.",
       "colors": {
         "bg": "#14152b",
         "ink": "#F3DFBF",
